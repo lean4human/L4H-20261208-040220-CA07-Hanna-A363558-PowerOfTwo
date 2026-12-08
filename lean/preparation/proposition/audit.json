@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At j = 0 the monomial power and outer power are both the zeroth power, so the summand is 1.",
+      "clause": "positive-terms",
+      "conclusion": "The first sum includes exactly the relevant nonnegative summands of OEIS FORMULA (1.a).",
+      "definitions": "PowerSeries.X represents x, C c is the constant series, and coeff m extracts [x^m].",
+      "dependencies": "Mathlib natural powers, complex formal power series and finite sums.",
+      "hypotheses": "The OEIS coefficient uses c = 2. The helper definition works for every complex c.",
+      "nonvacuity": "The j = 0 term appears even for m = 0, giving a(0) = 1 as in the OEIS entry.",
+      "quantifiers": "The nonnegative integer indices are natural numbers j. The coefficient degree m is any natural number.",
+      "scope_and_credit": "Hanna's plus-sign generating function appears in the NAME and FORMULA (1.a) fields of OEIS revision #2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 1 the first possible contribution is at degree 1. No negative-index term contributes in degree 0.",
+      "clause": "negative-terms",
+      "conclusion": "The second sum adds [x^m] of precisely the relevant negative-index summands.",
+      "definitions": "Factoring c + x^(-k) = x^(-k)(1 + c x^k) shows that the full summand is x^(2k^2-k) divided by (1 + c x^k)^(2k).",
+      "dependencies": "Mathlib.RingTheory.PowerSeries.Inverse provides the complex formal power series inverse.",
+      "hypotheses": "The condition k ≥ 1 makes the constant coefficient of the denominator equal to 1. Mathlib's series inverse therefore agrees with the formal expansion.",
+      "nonvacuity": "At c = 2, the k = 1 term contributes 1 to a(1) and -4 to a(2), agreeing with the source coefficients after addition of the nonnegative terms.",
+      "quantifiers": "The negative indices j are precisely j = -k for natural k ≥ 1.",
+      "scope_and_credit": "This is the negative-index expansion of Hanna's FORMULA (1.a).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With m = 0, the first range is {0} and the second is empty. The offset starts the OEIS sequence at 0.",
+      "clause": "coefficient-bounds",
+      "conclusion": "All terms beyond these index bounds contribute zero in degree m, establishing the coefficientwise interpretation of the bilateral sum.",
+      "definitions": "hannaBilateralCoeff sums coefficient extraction over these two finite index sets.",
+      "dependencies": "The finite-sum endpoints use Mathlib's Finset.range and Finset.Icc.",
+      "hypotheses": "For k ≥ 1, 2k²-k ≥ k, and the expanded inverse has only nonnegative degrees. For j ≥ 0, x^j is a factor.",
+      "nonvacuity": "The revision lists a(0) = 1, a(1) = 5 and a(2) = 16, matching the sums. Independent integer expansion matches all 26 displayed coefficients.",
+      "quantifiers": "For every natural degree m, range (m+1) includes 0 through m and Icc 1 m includes 1 through m.",
+      "scope_and_credit": "OEIS revision #2 declares A(x) = Sum_{m>=0} a(m)*x^m with OFFSET 0,2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first included exponent n = 1 gives a(2) = 16. At n = 0 the OEIS coefficient is a(1) = 5 and the claimed right side would be 4, so the source's strict bound is essential.",
+      "clause": "dyadic-claim",
+      "conclusion": "At each such degree the complex coefficient equals 4 raised to the degree 2^n.",
+      "definitions": "a(m) is hannaBilateralCoeff 2 m. The base 4 on the right is a complex numeral.",
+      "dependencies": "The pinned TrureTuring declaration D5.S1.Recurrence.HannaBilateral.OeisA363558PowerOfTwo.result has a definitionally equal target. Lean 4.35.0 checked the frozen target and proof with the expected Mathlib revision.",
+      "hypotheses": "c = 2 and n > 0 are the complete assumptions of the A363558 dyadic conjecture.",
+      "nonvacuity": "n = 1 is an admissible witness. The checked Lean theorem has the full universal type.",
+      "quantifiers": "Universal over natural n with 0 < n, so the degree is the natural number 2^n.",
+      "scope_and_credit": "Paul D. Hanna posed the conjecture in OEIS revision #2 on 2023-08-01. The separate prime-index conjecture has its own record, CA08. The proof is from TrureTuring, introduced in Loning's commit 4ed81786a40baffd285ff1aceb0664bf9eca54f2.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7886658364694ae6d8825ac42c07672dfb7196414362cd764d4173c7cd5f958c",
+  "repository": "lean4human/L4H-20261208-040220-CA07-Hanna-A363558-PowerOfTwo",
+  "reviewer_operation": "site-review-M_wY6H2ycmg3LumqT7czcou_4dSjHQxsOmv7BWCi-18",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "OEIS A363558 revision #2, authored by Paul D. Hanna on 2023-08-01, added the plus-sign generating function, OFFSET 0,2, and both conjectures. Formula (1.a) gives the exact coefficient sequence used here. The finite sums include the zero index and account for both half-lines in every degree m. The frozen target states the full dyadic identity at c = 2 for all positive natural exponents. The archived cut of the production catalog contains one matching record and a distinct same-source prime-index record. The pinned TrureTuring result proves this target by definitional equality.",
+  "source_digest": "b1614bc7e233e3de0946416e6f5e042a83d6d319206e8a0b309a7e1ff055adc7",
+  "target_id": "proposition"
+}

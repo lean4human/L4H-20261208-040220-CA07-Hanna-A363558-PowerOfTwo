@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For $j\\ge 0$, the summand is the polynomial $x^j(c+x^j)^{2j}$, with the term at $j=0$ equal to $1$.",
+      "id": "positive-terms",
+      "lean_fragment": "coeff m ((X : PowerSeries ℂ) ^ j * (C c + X ^ j) ^ (2 * j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $j=-k$ with $k\\ge 1$, use $x^{2k^2-k}((1+c x^k)^{2k})^{-1}$.",
+      "id": "negative-terms",
+      "lean_fragment": "coeff m ((X : PowerSeries ℂ) ^ (2 * k ^ 2 - k) * ((1 + C c * X ^ k) ^ (2 * k))⁻¹)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Hence for a degree $m\\ge 0$, the coefficient is the sum of the degree-$m$ coefficients of the terms with $0\\le j\\le m$ and $1\\le k\\le m$, since $2k^2-k\\ge k$.",
+      "id": "coefficient-bounds",
+      "lean_fragment": "Finset.range (m + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the coefficients $a(m)=[x^m]A(x)$ of OEIS A363558, prove Hanna’s conjecture that $$a(2^n)=4^{2^n}$$ for every natural number $n>0$.",
+      "id": "dyadic-claim",
+      "lean_fragment": "∀ n : ℕ, 0 < n → hannaBilateralCoeff 2 ((2 : ℕ) ^ n) = (4 : ℂ) ^ ((2 : ℕ) ^ n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6d1653d6be932bbcf9b15c02804cbc0b0a647d27",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target expresses the A363558 coefficient by finite sums in complex formal power series, then states the conjecture for every natural n > 0. TrureTuring's checked result establishes that universal equality.",
+      "credit": "Paul D. Hanna stated the A363558 conjecture in OEIS revision #2 on August 1, 2023. TrureTuring's formal proof was introduced in Loning's commit 4ed81786a40baffd285ff1aceb0664bf9eca54f2.",
+      "motivation": "The dyadic indices of Hanna's bilateral generating function exhibit a closed coefficient formula. Pairing contributions from positive and negative indices explains it.",
+      "statement": "For the coefficients $a(m)=[x^m]A(x)$ of OEIS A363558, prove Hanna’s conjecture that $$a(2^n)=4^{2^n}$$ for every natural number $n>0$.",
+      "title": "Hanna's A363558 power-of-two coefficient formula"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 目标用复数形式幂级数上的有限和表达 A363558 的系数，并对每个正自然数指数陈述二次幂公式。经核验的 TrureTuring 定理证明了这一全称等式。",
+      "credit": "Paul D. Hanna 于 2023 年 8 月 1 日在 OEIS A363558 第 2 次修订中提出该猜想。TrureTuring 的形式化证明由 Loning 的提交 4ed81786a40baffd285ff1aceb0664bf9eca54f2 引入。",
+      "motivation": "Hanna 的双边生成函数在二次幂下标处有显式系数公式。配对正、负指标的贡献可解释这一公式。",
+      "statement": "令 $a(m)=[x^m]A(x)$ 为 OEIS A363558 的系数。证明 Hanna 的猜想：对每个自然数 $n>0$，都有 $$a(2^n)=4^{2^n}.$$",
+      "title": "Hanna 关于 OEIS A363558 的二次幂下标系数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-040220-CA07-Hanna-A363558-PowerOfTwo",
+  "review_scope": {
+    "boundary_cases": "At m = 0, a(0) = 1. At n = 1, a(2) = 16. OEIS gives a(1) = 5, which accounts for the exclusion of n = 0.",
+    "correspondence": {
+      "conclusion": "The degree 2^n coefficient a(2^n) equals 4^(2^n) as a complex number.",
+      "correspondence": "The frozen English and Chinese publication statements have the same dyadic formula and strict bound as OEIS. Their coefficient interpretation accounts for all integer summation indices. The Lean helper and upstream coefficient are definitionally equal.",
+      "definitions": "For nonnegative j, the term x^j(2 + x^j)^(2j) is polynomial. Writing j = -k gives x^(2k²-k) times the inverse of (1 + 2 x^k)^(2k) expanded at x = 0. Finite degree bounds are j ≤ m and k ≤ m.",
+      "hypotheses": "The series parameter is fixed at c = 2. The target quantifies over natural exponents n and requires 0 < n.",
+      "reviewer": "site-review-M_wY6H2ycmg3LumqT7czcou_4dSjHQxsOmv7BWCi-18",
+      "scope": "The target is the entire dyadic conjecture of A363558. The neighboring prime-index formula in the same revision is separately registered as L4H-20261208-040220-CA08-OeisA363558Prime. The other Hanna sequences have different generating-function parameters or signs.",
+      "source_statement": "Paul D. Hanna, OEIS A363558 revision #2 (2023-08-01), NAME, OFFSET 0,2, and FORMULA (1.a) plus the line 'a(2^n) = 4^(2^n) for n > 0 (conjecture).' Original revision diff: https://oeis.org/history?seq=A363558&start=10."
+    },
+    "dependencies": "Lean 4.35.0; Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Target imports Mathlib.RingTheory.PowerSeries.Inverse and Mathlib.Analysis.Complex.Basic. Proof imports the pinned TrureTuring module with only Mathlib dependencies.",
+    "domains": "Integer bilateral summation indices, natural coefficient degree m and exponent n, complex formal power series with c = 2.",
+    "nonvacuity": "n = 1 satisfies 0 < n and the theorem entails the source's a(2) = 16. No condition on the dyadic exponent beyond positivity is imposed.",
+    "preparer": "site-publication-6d1653d6be932bbcf9b15c02804cbc0b0a647d27",
+    "reviewer": "site-review-M_wY6H2ycmg3LumqT7czcou_4dSjHQxsOmv7BWCi-18",
+    "source_sha256": "b1614bc7e233e3de0946416e6f5e042a83d6d319206e8a0b309a7e1ff055adc7",
+    "target_digest": "da9152ec1cc97586ec24d09aca16dc3ca15545eab38ce3a13871cb494d449f3c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A363558 internal format, NAME (%N), FORMULA (%F) equation (1.a), and the explicitly marked conjecture “a(2^n) = 4^(2^n) for n > 0 (conjecture).”",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna stated the conjecture in OEIS A363558 in 2023. TrureTuring’s OeisA363558PowerOfTwo.result gives a Lean proof for all n > 0 at c = 2. The proof was introduced by the commit credited to Loning in the TrureTuring history (4ed81786a40baffd285ff1aceb0664bf9eca54f2).",
+    "revision": "6d1653d6be932bbcf9b15c02804cbc0b0a647d27",
+    "sha256": "b1614bc7e233e3de0946416e6f5e042a83d6d319206e8a0b309a7e1ff055adc7"
+  },
+  "source_digest": "b1614bc7e233e3de0946416e6f5e042a83d6d319206e8a0b309a7e1ff055adc7",
+  "sources": {
+    "README.md": {
+      "sha256": "b1614bc7e233e3de0946416e6f5e042a83d6d319206e8a0b309a7e1ff055adc7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Inverse\nimport Mathlib.Analysis.Complex.Basic\n\nopen PowerSeries\n\nnoncomputable def hannaBilateralCoeff (c : ℂ) (m : ℕ) : ℂ :=\n  (∑ j ∈ Finset.range (m + 1),\n    coeff m ((X : PowerSeries ℂ) ^ j * (C c + X ^ j) ^ (2 * j))) +\n  ∑ k ∈ Finset.Icc 1 m,\n    coeff m ((X : PowerSeries ℂ) ^ (2 * k ^ 2 - k) * ((1 + C c * X ^ k) ^ (2 * k))⁻¹)\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n → hannaBilateralCoeff 2 ((2 : ℕ) ^ n) = (4 : ℂ) ^ ((2 : ℕ) ^ n)\n",
+    "state": "preparing",
+    "target_digest": "da9152ec1cc97586ec24d09aca16dc3ca15545eab38ce3a13871cb494d449f3c"
+  },
+  "target_id": "proposition"
+}
