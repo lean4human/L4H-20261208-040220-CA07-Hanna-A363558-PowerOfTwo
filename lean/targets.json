@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-040220-CA07-Hanna-A363558-PowerOfTwo",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For the coefficients $a(m)=[x^m]A(x)$ of OEIS A363558, prove Hanna’s conjecture that $$a(2^n)=4^{2^n}$$ for every natural number $n>0$.",
+          "title": "Hanna's A363558 power-of-two coefficient formula",
+          "value": "The formula evaluates every positive power-of-two indexed coefficient explicitly. Its proof identifies cancellation between contributions from the positive and negative indices of the bilateral generating function."
+        },
+        "zh": {
+          "statement": "令 $a(m)=[x^m]A(x)$ 为 OEIS A363558 的系数。证明 Hanna 的猜想：对每个自然数 $n>0$，都有 $$a(2^n)=4^{2^n}.$$",
+          "title": "Hanna 关于 OEIS A363558 的二次幂下标系数猜想",
+          "value": "该公式给出指数为正整数的二次幂下标处的精确系数。证明揭示了双边生成函数中正、负下标项对这些系数的贡献如何相消。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A363558 internal format, NAME (%N), FORMULA (%F) equation (1.a), and the explicitly marked conjecture “a(2^n) = 4^(2^n) for n > 0 (conjecture).”",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna stated the conjecture in OEIS A363558 in 2023. TrureTuring’s OeisA363558PowerOfTwo.result gives a Lean proof for all n > 0 at c = 2. The proof was introduced by the commit credited to Loning in the TrureTuring history (4ed81786a40baffd285ff1aceb0664bf9eca54f2).",
+        "revision": "6d1653d6be932bbcf9b15c02804cbc0b0a647d27",
+        "sha256": "b1614bc7e233e3de0946416e6f5e042a83d6d319206e8a0b309a7e1ff055adc7"
+      },
+      "state": "preparing",
+      "target_digest": "da9152ec1cc97586ec24d09aca16dc3ca15545eab38ce3a13871cb494d449f3c"
+    }
+  }
 }
