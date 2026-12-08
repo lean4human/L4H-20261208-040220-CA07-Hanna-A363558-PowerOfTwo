@@ -24,6 +24,30 @@
           "value": "该公式给出指数为正整数的二次幂下标处的精确系数。证明揭示了双边生成函数中正、负下标项对这些系数的贡献如何相消。"
         }
       },
+      "review": {
+        "boundary_cases": "At m = 0, a(0) = 1. At n = 1, a(2) = 16. OEIS gives a(1) = 5, which accounts for the exclusion of n = 0.",
+        "correspondence": {
+          "conclusion": "The degree 2^n coefficient a(2^n) equals 4^(2^n) as a complex number.",
+          "correspondence": "The frozen English and Chinese publication statements have the same dyadic formula and strict bound as OEIS. Their coefficient interpretation accounts for all integer summation indices. The Lean helper and upstream coefficient are definitionally equal.",
+          "definitions": "For nonnegative j, the term x^j(2 + x^j)^(2j) is polynomial. Writing j = -k gives x^(2k²-k) times the inverse of (1 + 2 x^k)^(2k) expanded at x = 0. Finite degree bounds are j ≤ m and k ≤ m.",
+          "hypotheses": "The series parameter is fixed at c = 2. The target quantifies over natural exponents n and requires 0 < n.",
+          "reviewer": "site-review-M_wY6H2ycmg3LumqT7czcou_4dSjHQxsOmv7BWCi-18",
+          "scope": "The target is the entire dyadic conjecture of A363558. The neighboring prime-index formula in the same revision is separately registered as L4H-20261208-040220-CA08-OeisA363558Prime. The other Hanna sequences have different generating-function parameters or signs.",
+          "source_statement": "Paul D. Hanna, OEIS A363558 revision #2 (2023-08-01), NAME, OFFSET 0,2, and FORMULA (1.a) plus the line 'a(2^n) = 4^(2^n) for n > 0 (conjecture).' Original revision diff: https://oeis.org/history?seq=A363558&start=10."
+        },
+        "dependencies": "Lean 4.35.0; Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Target imports Mathlib.RingTheory.PowerSeries.Inverse and Mathlib.Analysis.Complex.Basic. Proof imports the pinned TrureTuring module with only Mathlib dependencies.",
+        "domains": "Integer bilateral summation indices, natural coefficient degree m and exponent n, complex formal power series with c = 2.",
+        "evidence": {
+          "audit_sha256": "9b314195c7c0346e4a49e658918f53eae679bdae78c735a91816e20c70f045ca",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7886658364694ae6d8825ac42c07672dfb7196414362cd764d4173c7cd5f958c"
+        },
+        "nonvacuity": "n = 1 satisfies 0 < n and the theorem entails the source's a(2) = 16. No condition on the dyadic exponent beyond positivity is imposed.",
+        "preparer": "site-publication-6d1653d6be932bbcf9b15c02804cbc0b0a647d27",
+        "reviewer": "site-review-M_wY6H2ycmg3LumqT7czcou_4dSjHQxsOmv7BWCi-18",
+        "source_sha256": "b1614bc7e233e3de0946416e6f5e042a83d6d319206e8a0b309a7e1ff055adc7",
+        "target_digest": "da9152ec1cc97586ec24d09aca16dc3ca15545eab38ce3a13871cb494d449f3c"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "6d1653d6be932bbcf9b15c02804cbc0b0a647d27",
         "sha256": "b1614bc7e233e3de0946416e6f5e042a83d6d319206e8a0b309a7e1ff055adc7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "da9152ec1cc97586ec24d09aca16dc3ca15545eab38ce3a13871cb494d449f3c"
     }
   }
